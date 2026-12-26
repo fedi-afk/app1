@@ -1,5 +1,6 @@
 package org.example.app1.web.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.app1.domain.Maintenance;
@@ -48,5 +49,19 @@ public class MaintenanceController {
     @PostMapping("/affecter")
     public Maintenance affecter(@Valid @RequestBody MaintenanceDTO dto) {
         return maintenanceService.affecterMaintenance(dto);
+    }
+
+    // === ATELIER 7 : Keywords ===
+    @Operation(summary = "Lister les maintenances par ID véhicule (keyword)")
+    @GetMapping("/vehicule/{idVehicule}")
+    public List<Maintenance> findByVehicule(@PathVariable Long idVehicule) {
+        return maintenanceService.findByVehicule(idVehicule);
+    }
+
+    // === ATELIER 8 : JPQL ===
+    @Operation(summary = "Lister les maintenances par ID véhicule (JPQL)")
+    @GetMapping("/vehicule/{idVehicule}/jpql")
+    public List<Maintenance> findByVehiculeJpql(@PathVariable Long idVehicule) {
+        return maintenanceService.findByVehiculeJpql(idVehicule);
     }
 }

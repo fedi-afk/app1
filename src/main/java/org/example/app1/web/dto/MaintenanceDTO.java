@@ -1,22 +1,21 @@
 package org.example.app1.web.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.Getter;
-import lombok.Setter;
-
 import java.time.LocalDate;
 
-@Getter
-@Setter
-public class MaintenanceDTO {
+public record MaintenanceDTO(
+        Long idMaintenance,
 
-    @NotNull(message = "L'ID du véhicule est obligatoire")
-    private Long idVehicule;
+        @NotNull(message = "Le véhicule est requis")
+        Long vehiculeId, // Notez le nom "vehiculeId" et non "idVehicule"
 
-    @NotNull(message = "La date de début est obligatoire")
-    private LocalDate dateDebut;
+        @NotNull(message = "La date de début est requise")
+        LocalDate dateDebut,
 
-    private LocalDate dateFin;
+        @NotNull(message = "La date de fin est requise")
+        LocalDate dateFin,
 
-    private String description;
-}
+        @NotBlank(message = "La description est requise")
+        String description
+) {}

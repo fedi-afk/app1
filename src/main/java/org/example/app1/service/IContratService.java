@@ -9,4 +9,7 @@ public interface IContratService {
     List<Contrat> findAll();
     Contrat update(Long id, Contrat contrat);
     void deleteById(Long id);
+
+    // === ATELIER 7 : Keywords ===
+    List<Contrat> findByVehicule(Long idVehicule);
 }

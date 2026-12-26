@@ -14,4 +14,10 @@ public interface IMaintenanceService {
 
     // La méthode pour l'affectation avec le DTO
     Maintenance affecterMaintenance(MaintenanceDTO dto);
+
+    // === ATELIER 7 : Keywords ===
+    List<Maintenance> findByVehicule(Long idVehicule);
+
+    // === ATELIER 8 : JPQL ===
+    List<Maintenance> findByVehiculeJpql(Long idVehicule);
 }

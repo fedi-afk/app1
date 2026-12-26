@@ -1,5 +1,6 @@
 package org.example.app1.web.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.app1.domain.Vehicule;
@@ -48,5 +49,31 @@ public class VehiculeController {
     @PostMapping("/affecter-equipement")
     public Vehicule affecterEquipement(@Valid @RequestBody EquipementDTO dto) {
         return vehiculeService.affecterEquipement(dto);
+    }
+
+    // === ATELIER 7 : Keywords ===
+    @Operation(summary = "Lister les véhicules par ID contrat")
+    @GetMapping("/contrat/{idContrat}")
+    public List<Vehicule> findByContrat(@PathVariable Long idContrat) {
+        return vehiculeService.findByContrat(idContrat);
+    }
+
+    @Operation(summary = "Lister les véhicules par ID maintenance (keyword)")
+    @GetMapping("/maintenance/{idMaintenance}")
+    public List<Vehicule> findByMaintenance(@PathVariable Long idMaintenance) {
+        return vehiculeService.findByMaintenance(idMaintenance);
+    }
+
+    // === ATELIER 8 : JPQL / SQL ===
+    @Operation(summary = "Lister les véhicules par ID maintenance (JPQL)")
+    @GetMapping("/maintenance/{idMaintenance}/jpql")
+    public List<Vehicule> findByMaintenanceJpql(@PathVariable Long idMaintenance) {
+        return vehiculeService.findByMaintenanceJpql(idMaintenance);
+    }
+
+    @Operation(summary = "Lister les véhicules par ID maintenance (SQL natif)")
+    @GetMapping("/maintenance/{idMaintenance}/sql")
+    public List<Vehicule> findByMaintenanceSql(@PathVariable Long idMaintenance) {
+        return vehiculeService.findByMaintenanceSql(idMaintenance);
     }
 }

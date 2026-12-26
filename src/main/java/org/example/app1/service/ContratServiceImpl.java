@@ -54,4 +54,10 @@ public class ContratServiceImpl implements IContratService {
         }
         contratRepository.deleteById(id);
     }
+
+    // === ATELIER 7 : Keywords ===
+    @Override
+    public List<Contrat> findByVehicule(Long idVehicule) {
+        return contratRepository.findByReservationVehiculeIdVehicule(idVehicule);
+    }
 }

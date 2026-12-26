@@ -16,4 +16,12 @@ public interface IVehiculeService {
 
     // Nouvelle méthode pour l'affectation d'un équipement
     Vehicule affecterEquipement(EquipementDTO dto);
+
+    // === ATELIER 7 : Keywords ===
+    List<Vehicule> findByContrat(Long idContrat);
+    List<Vehicule> findByMaintenance(Long idMaintenance);
+
+    // === ATELIER 8 : JPQL / SQL ===
+    List<Vehicule> findByMaintenanceJpql(Long idMaintenance);
+    List<Vehicule> findByMaintenanceSql(Long idMaintenance);
 }

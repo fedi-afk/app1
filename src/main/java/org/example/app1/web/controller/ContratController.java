@@ -66,4 +66,11 @@ public class ContratController {
             @Parameter(description = "Identifiant du contrat") @PathVariable Long id) {
         contratService.deleteById(id);
     }
+
+    // === ATELIER 7 : Keywords ===
+    @Operation(summary = "Lister les contrats par ID véhicule")
+    @GetMapping("/vehicule/{idVehicule}")
+    public List<Contrat> findByVehicule(@PathVariable Long idVehicule) {
+        return contratService.findByVehicule(idVehicule);
+    }
 }

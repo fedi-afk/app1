@@ -2,6 +2,7 @@ package org.example.app1.domain;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.*;
@@ -37,6 +38,8 @@ public class Contrat {
 
 
     @OneToOne(fetch = FetchType.LAZY)
+    // On coupe la boucle contrat -> reservation -> contrat dans le JSON
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "contrat", "client", "vehicule"})
     private Reservation reservation;
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)

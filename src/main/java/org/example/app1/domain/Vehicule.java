@@ -1,5 +1,7 @@
 package org.example.app1.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -43,6 +45,7 @@ public class Vehicule {
     private StatutVehicule statut;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Agence agence;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -53,4 +56,9 @@ public class Vehicule {
 
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private java.util.List<Maintenance> maintenances = new java.util.ArrayList<>();
+
+    // Côté inverse : nécessaire pour le keyword findByReservationsContratIdContrat
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private java.util.List<Reservation> reservations = new java.util.ArrayList<>();
 }

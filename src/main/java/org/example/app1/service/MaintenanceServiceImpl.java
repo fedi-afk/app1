@@ -57,17 +57,29 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public Maintenance affecterMaintenance(MaintenanceDTO dto) {
         // 1. On cherche le véhicule
-        Vehicule vehicule = vehiculeRepository.findById(dto.getIdVehicule())
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", dto.getIdVehicule()));
+        Vehicule vehicule = vehiculeRepository.findById(dto.vehiculeId())
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", dto.vehiculeId()));
 
         // 2. On crée la maintenance
         Maintenance maintenance = new Maintenance();
-        maintenance.setDateDebut(dto.getDateDebut());
-        maintenance.setDateFin(dto.getDateFin());
-        maintenance.setDescription(dto.getDescription());
+        maintenance.setDateDebut(dto.dateDebut());
+        maintenance.setDateFin(dto.dateFin());
+        maintenance.setDescription(dto.description());
         maintenance.setVehicule(vehicule);
 
         // 3. On sauvegarde
         return maintenanceRepository.save(maintenance);
+    }
+
+    // === ATELIER 7 : Keywords ===
+    @Override
+    public List<Maintenance> findByVehicule(Long idVehicule) {
+        return maintenanceRepository.findByVehiculeIdVehicule(idVehicule);
+    }
+
+    // === ATELIER 8 : JPQL ===
+    @Override
+    public List<Maintenance> findByVehiculeJpql(Long idVehicule) {
+        return maintenanceRepository.findByVehiculeJpql(idVehicule);
     }
 }

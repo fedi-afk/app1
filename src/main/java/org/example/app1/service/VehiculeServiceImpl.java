@@ -64,17 +64,39 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public Vehicule affecterEquipement(EquipementDTO dto) {
         // 1. Vérifier que le véhicule existe
-        Vehicule vehicule = vehiculeRepository.findById(dto.getIdVehicule())
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", dto.getIdVehicule()));
+        Vehicule vehicule = vehiculeRepository.findById(dto.idVehicule())
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", dto.idVehicule()));
 
         // 2. Vérifier que l'équipement existe
-        Equipement equipement = equipementRepository.findById(dto.getIdEquipement())
-                .orElseThrow(() -> new ResourceNotFoundException("Equipement", dto.getIdEquipement()));
+        Equipement equipement = equipementRepository.findById(dto.idEquipement())
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement", dto.idEquipement()));
 
         // 3. Ajouter l'équipement à la liste du véhicule
         vehicule.getEquipements().add(equipement);
 
         // 4. Sauvegarder (le ManyToMany va insérer la ligne dans la table de jointure)
         return vehiculeRepository.save(vehicule);
+    }
+
+    // === ATELIER 7 : Keywords ===
+    @Override
+    public List<Vehicule> findByContrat(Long idContrat) {
+        return vehiculeRepository.findByReservationsContratIdContrat(idContrat);
+    }
+
+    @Override
+    public List<Vehicule> findByMaintenance(Long idMaintenance) {
+        return vehiculeRepository.findByMaintenancesIdMaintenance(idMaintenance);
+    }
+
+    // === ATELIER 8 : JPQL / SQL ===
+    @Override
+    public List<Vehicule> findByMaintenanceJpql(Long idMaintenance) {
+        return vehiculeRepository.findByMaintenanceJpql(idMaintenance);
+    }
+
+    @Override
+    public List<Vehicule> findByMaintenanceSql(Long idMaintenance) {
+        return vehiculeRepository.findByMaintenanceSql(idMaintenance);
     }
 }
